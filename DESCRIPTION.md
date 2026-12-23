@@ -1,1 +1,1 @@
-Manuscript and reproducibility scaffold for the residual-RL-with-linear-priors research direction.
+Manuscript and experiment-protocol scaffold for bounded nonlinear residual control around a linear baseline.

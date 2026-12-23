@@ -1,5 +1,5 @@
 # Abstract
 
-This work studies residual control: a transparent linear controller provides a structured prior while a learned or parameterized residual supplies a bounded correction. The central question is whether this separation can preserve interpretability while allowing adaptation. The current repository provides a deterministic scalar prototype and a protocol for future controlled experiments.
+This manuscript frames a future evaluation of bounded nonlinear residual control around a transparent linear baseline. The companion implementation currently uses a fixed deterministic residual in a scalar simulation; it does not train a reinforcement-learning policy. The present contribution is a clearly scoped prototype and an experimental protocol for matched-baseline studies.
 
-**Status:** research prototype and manuscript scaffold.
+**Status:** manuscript in preparation; no learned-policy or robotic validation results are claimed.

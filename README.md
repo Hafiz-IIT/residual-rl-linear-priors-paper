@@ -1,4 +1,4 @@
-# Residual Reinforcement Learning with Linear Statistical Priors for Robotic Automation
+# Bounded Nonlinear Residual Control Around a Linear Baseline
 
 **Status: manuscript in preparation; not submitted or published.**
 

@@ -1,10 +1,10 @@
 # Method
 
-1. Define a scalar linear baseline controller.
-2. Define a deterministic residual correction.
-3. Compose baseline and residual actions.
-4. Roll out the closed-loop system from a fixed initial state.
-5. Compare baseline and residual trajectories.
-6. Extend later to learned residuals, multiple seeds, controlled disturbances, and explicit safety constraints.
+The companion code currently contains two scalar-control paths:
 
-The current implementation is intentionally small enough to inspect line-by-line.
+1. A nominal linear feedback controller with a fixed bounded nonlinear residual.
+2. A tabular Q-learning policy that selects a bounded additive residual while the nominal controller remains active.
+
+The tabular learner uses a finite discretized state space, a finite residual-action set, fixed episode/horizon configuration, seeded exploration and a synthetic perturbed scalar plant. This is a small RL baseline, not deep RL, robotics, or a general control method.
+
+The next research step is a preregistered, multi-seed matched comparison on held-out disturbances and model parameters. The current code-level implementation does not itself establish an empirical performance advantage.

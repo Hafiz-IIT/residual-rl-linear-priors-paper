@@ -8,28 +8,24 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This manuscript develops an experimental question: can a learned residual policy improve a transparent linear control prior while retaining inspectable baseline behavior? The accompanying software currently implements only a deterministic scalar residual-control prototype. It does not yet implement a trained reinforcement-learning agent or establish empirical superiority. We specify the proposed architecture, evaluation design, and evidence required before making performance claims.
+This manuscript develops an experimental question: can a bounded residual policy improve a transparent nominal control prior under controlled model mismatch? The companion software implements a fixed residual controller and a small tabular Q-learning residual policy for a synthetic scalar plant. The preregistered comparative evaluation has not been executed, so no performance advantage, robotic validation, or safety guarantee is claimed.
 \end{abstract}
 \section{Introduction}
 Residual formulations combine conventional feedback with an RL residual, as demonstrated in robot manipulation by Johannink et al. \cite{johannink2019residual}. Safety and risk constraints require separate treatment; see García and Fernández \cite{garcia2015safe} and Berkenkamp et al. \cite{berkenkamp2017safe}.
 
-The residual-control hypothesis is testable, but the current artifact is an initial deterministic scaffold. Robotic control often combines structured controllers with data-driven adaptation. A residual formulation preserves a nominal controller and assigns a learned component the narrower task of correcting its action. This can improve interpretability of the baseline, but does not by itself guarantee stability or safety.
+The residual-control hypothesis is testable, but code implementation is not empirical validation. A residual formulation preserves a nominal controller and assigns a learned component the narrower task of correcting its action. This can improve inspectability of the baseline, but does not by itself guarantee stability or safety.
 \section{Research question and hypotheses}
-The primary question is whether a residual policy can reduce task cost relative to a matched nominal controller under controlled model mismatch. H1: a trained residual policy may improve finite-horizon cost on held-out disturbances. H2: constraining residual magnitude may reduce extreme actions, while potentially limiting adaptation. Both hypotheses require experiments.
-\section{Proposed method}
-Let the nominal action be $u_p(x)$ and the learned residual be $\pi_\theta(x)$. The combined action is
-\[
-u(x)=\operatorname{clip}(u_p(x)+\operatorname{clip}(\pi_\theta(x),-\rho,\rho),-u_{\max},u_{\max}).
-\]
-The current companion prototype substitutes a fixed cubic residual for $\pi_\theta$ and is therefore a control scaffold, not an RL implementation.
+The primary question is whether a bounded tabular residual policy can reduce task cost relative to a matched nominal controller under controlled model mismatch. H1: a trained residual policy may improve finite-horizon cost on held-out disturbances. H2: constraining residual magnitude may reduce extreme actions while limiting adaptation. Both hypotheses require experiments.
+\section{Implemented method}
+The companion code includes a nominal linear controller, a fixed deterministic residual controller, and a tabular Q-learning policy that selects a bounded additive residual. The Q-learning baseline uses a finite discretized scalar state space and a finite residual-action set. It is a small synthetic RL baseline, not deep RL or robotic control.
 \section{Experimental design}
-Compare nominal-only, residual-only diagnostic, and hybrid policies on matched initial states and disturbance sequences. Include model mismatch, observation noise, action saturation, and held-out parameter settings. Report cumulative cost, tracking error, peak state magnitude, saturation frequency, and failures.
+Compare nominal-only, fixed-residual, and tabular-Q-learning residual policies on matched initial states and disturbance sequences. Use training seeds distinct from held-out evaluation conditions. Report cumulative cost, mean stage cost, final and peak state magnitude, residual-action saturation, and state-boundary hits. Preserve raw trajectories and negative findings.
 \section{Results}
-No empirical results are reported in this draft. This section must be populated only after experiments are executed, logged, and independently reproducible.
+No preregistered comparative results are reported in this draft. The tabular learner's existence and seed-reproducibility tests are code-level evidence only. This section must be populated only after experiments are executed, logged, and independently reproducible.
 \section{Threats to validity}
-A scalar synthetic plant cannot establish robotic generalization. Hyperparameter selection, simulator fidelity, reward design, and disturbance coverage may bias results. Bounded actions do not establish closed-loop stability.
+A scalar synthetic plant cannot establish robotic generalization. State discretization, reward design, training seeds, simulator assumptions, and disturbance coverage may bias results. Bounded actions do not establish closed-loop stability.
 \section{Conclusion}
-The residual-control hypothesis is testable, but the current artifact is an initial deterministic scaffold. Claims about learned RL performance are deferred until a trained policy and controlled comparisons exist.
+The repository now contains a small tabular RL residual baseline, but its comparative performance remains untested under the preregistered evaluation. Claims about performance, robotics, and safety are deferred until suitable experiments and validation exist.
 \begin{thebibliography}{9}
 \bibitem{johannink2019residual} T. Johannink, S. Bahl, A. Nair, J. Luo, A. Kumar, M. Loskyll, J. A. Ojea, E. Solowjow, and S. Levine. Residual Reinforcement Learning for Robot Control. \textit{Proceedings of the IEEE International Conference on Robotics and Automation}, 2019. DOI: \href{https://doi.org/10.1109/ICRA.2019.8794127}{10.1109/ICRA.2019.8794127}.
 \bibitem{garcia2015safe} J. García and F. Fernández. A Comprehensive Survey on Safe Reinforcement Learning. \textit{Journal of Machine Learning Research}, 16(42):1437--1480, 2015. \url{https://www.jmlr.org/papers/v16/garcia15a.html}.

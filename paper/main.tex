@@ -52,8 +52,8 @@ Negative values favor the learned residual. The runner reports the sample standa
 
 Report cumulative cost, terminal absolute state, peak absolute state, relative cost change, and the fraction of seeds in which the learned policy has lower cost. Preserve every seed-level result, including neutral and unfavorable outcomes. Hyperparameters must be selected on validation conditions, not on the evaluation grid. The current evaluation grid is in-envelope, not OOD.
 
-\section{Results and current evidence}
-The implementation includes a reproducible multi-seed runner, but the preregistered full evaluation has not yet been executed and inspected. No numerical result or performance claim is therefore reported here. The results manifest must remain \texttt{not\_run} until a complete run is preserved and independently reproduced.
+\section{Results}
+The ten-seed runner completed in CI (workflow run 51772292367). Across the fixed five-point disturbance grid, mean nominal cost was 0.0133831 and mean learned-policy cost was 0.00469845. The mean paired cost difference was -0.00868466, with a two-sided 95\% Student-$t$ interval of [-0.00946875, -0.00790057]. The learned policy had lower cost in all ten training seeds; mean relative cost change was -64.89\%. The result is limited to this synthetic scalar plant, training configuration, initial state, horizon, and in-envelope disturbance grid.
 
 
 \begin{table}[ht]

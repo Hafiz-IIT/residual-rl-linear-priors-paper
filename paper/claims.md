@@ -5,7 +5,9 @@
 | A residual can be composed with a nominal linear baseline | Implemented | Scalar simulation |
 | A bounded fixed residual controller is implemented | Demonstrated in code | Deterministic heuristic |
 | A tabular Q-learning residual policy is implemented | Demonstrated in code | Small synthetic scalar plant and finite action/state spaces |
-| Training is reproducible for a fixed seed/configuration | Covered by tests | Does not establish performance |
-| The learned policy improves held-out performance | Not established | Preregistered comparative run not executed |
+| Training is reproducible for a fixed seed/configuration | Covered by tests | Does not establish external validity |
+| Learned policy reduces cost on the fixed five-point evaluation grid | Demonstrated in ten-seed synthetic experiment | In-envelope disturbance values; one plant/configuration |
+| Mean paired cost difference is negative with 95% t interval below zero | Demonstrated in ten-seed synthetic experiment | Interval describes training-seed variation only |
+| The method generalizes to OOD disturbances or other plant families | Not established | No such experiment in this result |
 | The method is safe for real systems | Not established | No formal guarantee or hardware validation |
 | Peer-reviewed/published | No | Manuscript in preparation |

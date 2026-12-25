@@ -1,7 +1,7 @@
 {
   "study": "residual-control-matched-baseline",
-  "status": "not_run",
-  "results_available": false,
+  "status": "synthetic_experiment_completed",
+  "results_available": true,
   "data_type": "synthetic_scalar_simulation",
   "implemented_methods": [
     "nominal_linear_controller",
@@ -17,8 +17,34 @@
     "state_boundary_hit_fraction"
   ],
   "notes": [
-    "A tabular Q-learning residual policy is implemented in the companion code.",
-    "The preregistered multi-seed held-out comparative experiment has not been run.",
-    "No robotic experiment, real-world safety, or formal stability claim is made."
-  ]
+    "This is one synthetic scalar plant and one fixed training configuration.",
+    "Evaluation disturbances lie within the training disturbance envelope; not OOD.",
+    "The t interval quantifies training-seed variation only.",
+    "No robotic, physical-system, formal safety, or external-validity claim is made."
+  ],
+  "executed_experiment": {
+    "id": "tabular_residual_ten_seed_v1",
+    "canonical_code_repository": "https://github.com/Hafiz-IIT/residual-rl-linear-priors",
+    "workflow_run": "https://github.com/Hafiz-IIT/residual-rl-linear-priors/actions/runs/51772292367",
+    "artifact_url": "https://github.com/Hafiz-IIT/residual-rl-linear-priors/actions/runs/51772292367/artifacts/17843810298",
+    "seeds": 10,
+    "evaluation_disturbances": [
+      -0.12,
+      -0.06,
+      0,
+      0.06,
+      0.12
+    ],
+    "initial_state": 0.8,
+    "horizon": 60,
+    "nominal_mean_cost": 0.013383111111111123,
+    "learned_mean_cost": 0.004698449693707548,
+    "paired_mean_cost_difference": -0.008684661417403575,
+    "paired_cost_difference_95pct_t_interval": [
+      -0.009468748676224296,
+      -0.007900574158582854
+    ],
+    "learned_policy_win_rate": 1,
+    "mean_relative_cost_change": -0.6489269457079578
+  }
 }

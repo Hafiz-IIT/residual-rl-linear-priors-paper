@@ -1,5 +1,5 @@
 # Abstract
 
-This manuscript frames a matched-baseline evaluation of bounded residual control around a transparent nominal controller. The companion implementation contains both a fixed deterministic residual controller and a small tabular Q-learning residual policy for a synthetic scalar plant. The preregistered comparative experiment has not been executed and no performance advantage is claimed.
+This manuscript evaluates a bounded tabular Q-learning residual around a transparent nominal controller on a synthetic scalar plant. Across ten independent training seeds, the learned residual achieved lower cumulative cost than the nominal-only baseline on a fixed five-point disturbance grid: mean cost decreased from 0.0133831 to 0.00469845, a mean relative reduction of 64.89%. The paired mean cost difference was -0.00868466 with a 95% Student-t interval of [-0.00946875, -0.00790057], and the learned policy won in all ten seeds. The grid lies within the disturbance envelope sampled during training, so this is not an OOD test. The result does not establish general control superiority, physical validity, formal safety, or robotics deployment.
 
-**Status:** manuscript in preparation; code-level tabular RL exists, but no empirical result, robotic validation, or safety guarantee is claimed.
+**Status:** one bounded synthetic experiment completed; broader plant families, disturbance shifts, independent reproduction and physical validation remain outstanding.

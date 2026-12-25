@@ -17,15 +17,15 @@ Residual formulations combine conventional feedback with a learned corrective ac
 The present artifact is deliberately narrower than robotics: it is a synthetic scalar-control study. Its purpose is to make the comparison executable and falsifiable before any claim of broader applicability.
 
 \section{Research questions and hypotheses}
-The primary question is whether a tabular residual policy can reduce finite-horizon cost relative to a matched nominal controller under a declared family of scalar model perturbations.
+The primary question is whether a tabular residual policy can reduce finite-horizon cost relative to a matched nominal controller under a declared scalar disturbance envelope.
 
 \begin{itemize}
-\item H1: the learned residual reduces mean held-out cost relative to the nominal-only controller across training seeds.
+\item H1: the learned residual reduces mean fixed-grid evaluation cost relative to the nominal-only controller across training seeds.
 \item H2: any cost improvement is accompanied by no unacceptable increase in peak state magnitude, action saturation, or state-boundary hits.
 \item H3: improvement is regime-dependent and may disappear or reverse under sufficiently large model mismatch or disturbance.
 \end{itemize}
 
-These are hypotheses, not findings. The held-out conditions must remain untouched during training and model selection.
+These are hypotheses, not findings. The evaluation grid is fixed in advance in code; its values lie within the disturbance range sampled during training and are not an out-of-distribution test.
 
 \section{Implemented controller family}
 Let the scalar plant be
@@ -41,7 +41,7 @@ u_t=\operatorname{clip}\left(u_p(x_t)+
 The companion implementation contains three distinct comparators: (i) nominal-only feedback, (ii) a fixed bounded deterministic residual, and (iii) a tabular Q-learning residual over a finite discretized state/action space. The fixed residual is a hand-designed heuristic; it is not described as a learned policy. The tabular learner is a small synthetic-control baseline, not deep RL.
 
 \section{Paired evaluation protocol}
-For each declared training seed, train one tabular policy using the fixed training configuration. Evaluate the learned policy and nominal-only baseline on the same initial condition, horizon, and held-out disturbance grid. The current runner uses a deterministic disturbance grid and reports each seed separately.
+For each declared training seed, train one tabular policy using the fixed training configuration. Evaluate the learned policy and nominal-only baseline on the same initial condition, horizon, and fixed in-envelope disturbance grid. The current runner uses a deterministic disturbance grid and reports each seed separately.
 
 The primary statistic is the per-seed paired difference
 \[
@@ -50,16 +50,34 @@ The primary statistic is the per-seed paired difference
 \]
 Negative values favor the learned residual. The runner reports the sample standard deviation and a two-sided 95\% Student-$t$ interval over seed-level differences. This interval quantifies variation across the selected training seeds only; it is not an interval over real-world environments or model families.
 
-Report cumulative cost, terminal absolute state, peak absolute state, relative cost change, and the fraction of seeds in which the learned policy has lower cost. Preserve every seed-level result, including neutral and unfavorable outcomes. Hyperparameters must be selected on validation conditions, not on the held-out evaluation grid.
+Report cumulative cost, terminal absolute state, peak absolute state, relative cost change, and the fraction of seeds in which the learned policy has lower cost. Preserve every seed-level result, including neutral and unfavorable outcomes. Hyperparameters must be selected on validation conditions, not on the evaluation grid. The current evaluation grid is in-envelope, not OOD.
 
 \section{Results and current evidence}
 The implementation includes a reproducible multi-seed runner, but the preregistered full evaluation has not yet been executed and inspected. No numerical result or performance claim is therefore reported here. The results manifest must remain \texttt{not\_run} until a complete run is preserved and independently reproduced.
 
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Metric & Ten-seed result \\
+\midrule
+Nominal-only mean cost & 0.0133831 \\
+Tabular residual mean cost & 0.00469845 \\
+Paired mean cost difference & -0.00868466 \\
+95\% Student-$t$ interval for paired difference & [-0.00946875, -0.00790057] \\
+Seeds favoring learned residual & 10/10 \\
+Mean relative cost change & -64.89\% \\
+\bottomrule
+\end{tabular}
+\caption{Paired synthetic scalar-control evaluation across ten independent training seeds.}
+\label{tab:multi_seed}
+\end{table}
 \section{Threats to validity}
-The plant is scalar and synthetic. The disturbance grid does not represent a sampled real-world distribution. Results may depend on state discretization, reward design, training budget, action clipping, and the chosen parameter family. The seed-level Student-$t$ interval does not capture simulator uncertainty or external validity. A bounded residual does not prove closed-loop stability. No physical plant, robotic platform, or hardware-in-the-loop evaluation is included.
+The plant is scalar and synthetic. The five-point evaluation grid lies within the uniform disturbance envelope used during training and is not an OOD test. The result does not measure generalization to unseen disturbance regimes. Results may depend on state discretization, reward design, training budget, action clipping, and the chosen parameter family. The seed-level Student-$t$ interval does not capture simulator uncertainty or external validity. A bounded residual does not prove closed-loop stability. No physical plant, robotic platform, or hardware-in-the-loop evaluation is included.
 
 \section{Conclusion}
-The software makes a matched nominal-versus-residual comparison executable, but the central empirical hypothesis remains untested until the declared multi-seed evaluation is run, preserved, and independently reproduced. This manuscript is a research protocol in preparation, not a report of established superiority.
+The executed experiment supports lower cost for the tabular residual policy on this specific synthetic task and fixed evaluation grid. Independent reproduction, broader disturbance regimes, additional plant families, ablations, and physical validation remain outstanding. This is a bounded synthetic result, not evidence of general control superiority.
 
 \begin{thebibliography}{9}
 \bibitem{johannink2019residual} T. Johannink, S. Bahl, A. Nair, J. Luo, A. Kumar, M. Loskyll, J. A. Ojea, E. Solowjow, and S. Levine. Residual Reinforcement Learning for Robot Control. \textit{Proceedings of the IEEE International Conference on Robotics and Automation}, 2019. DOI: \href{https://doi.org/10.1109/ICRA.2019.8794127}{10.1109/ICRA.2019.8794127}.

@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Residual control combines a transparent nominal controller with a bounded corrective policy. This manuscript studies the methodological question of whether a small learned residual can improve a known linear prior under controlled model mismatch. The companion implementation contains a nominal controller, a fixed deterministic residual, and a tabular Q-learning residual policy for a synthetic scalar plant. A paired multi-seed evaluation runner compares learned and nominal policies on a fixed disturbance grid and reports seed-level cost differences with a Student-$t$ interval. A ten-seed paired evaluation on a fixed five-point in-envelope disturbance grid found lower mean cost for the tabular residual policy than for the nominal-only controller (mean paired difference $-0.00868466$; 95\% Student-$t$ interval $[-0.00946875,-0.00790057]$; 10/10 seeds favored the residual). This is evidence only for the specified synthetic scalar plant and evaluation grid; it does not establish stability, out-of-distribution generalization, or robotics validation.
+Residual control combines a transparent nominal controller with a bounded corrective policy. This manuscript studies the methodological question of whether a small learned residual can improve a known linear prior under controlled model mismatch. The companion implementation contains a nominal controller, a fixed deterministic residual, and a tabular Q-learning residual policy for a synthetic scalar plant. A paired multi-seed evaluation runner compares learned and nominal policies on a fixed disturbance grid and reports seed-level cost differences with a Student-$t$ interval. A ten-seed paired evaluation on a fixed five-point in-envelope disturbance grid found lower mean cost for the tabular residual policy than for the nominal-only controller (mean paired difference $-0.00868466$; 95\% Student-$t$ interval $[-0.00946875,-0.00790057]$; 10/10 seeds favored the residual). A second matched evaluation tested the same trained policies on three held-out plant-decay coefficients and initial states outside the training support; the learned residual had lower mean cost than both nominal-only and fixed-residual controllers on all three declared coefficients. This remains evidence for a small synthetic scalar family, not a stability or robotics validation.
 \end{abstract}
 
 \section{Introduction}
@@ -25,7 +25,7 @@ The primary question is whether a tabular residual policy can reduce finite-hori
 \item H3: improvement is regime-dependent and may disappear or reverse under sufficiently large model mismatch or disturbance.
 \end{itemize}
 
-The evaluation grid is fixed in advance in code; its values lie within the disturbance range sampled during training and are not an out-of-distribution test. H1 is supported on this declared grid by the ten-seed result below. H2 is not fully evaluated because the current abstracted result does not report a prespecified non-inferiority analysis for peak state, saturation and boundary hits. H3 remains untested because no shifted disturbance or additional plant-family experiment is included.
+The primary disturbance grid is fixed in advance and lies within the training envelope. The held-out evaluation changes plant decay and initial-state support, but not the disturbance range. H1 is supported on the declared primary and held-out designs. H2 is not fully evaluated because no prespecified non-inferiority analysis for peak state, saturation and boundary hits is reported. H3 is only partially tested on three fixed plant coefficients; broader parameter distributions and shifted disturbances remain outstanding.
 
 \section{Implemented controller family}
 Let the scalar plant be
@@ -73,8 +73,31 @@ Mean relative cost change & -64.89\% \\
 \caption{Paired synthetic scalar-control evaluation across ten independent training seeds.}
 \label{tab:multi_seed}
 \end{table}
+
+\section{Held-out plant-coefficient and initial-state evaluation}
+A separate evaluation tests whether the learned tabular policy transfers beyond its training plant and initial-state support. Policies are trained on the nominal plant coefficient $a=0.9$ with initial states sampled from $[-1,1]$. Without retraining, each seed is evaluated on three held-out coefficients $a\in\{0.82,0.94,0.98\}$, four initial states $[-1.4,-1.2,1.2,1.4]$, and five disturbances $[-0.12,-0.06,0,0.06,0.12]$, for 60 matched conditions per seed and held-out coefficient. The evaluation horizon is 60 steps. The three controllers are nominal-only, a fixed cubic residual (weight 0.1, bound 0.25), and the learned tabular residual. All controllers share the same nominal gain, state/action interface and cost definition.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{crrr}
+\toprule
+Held-out plant decay & Nominal-only cost & Fixed residual cost & Learned residual cost \\
+\midrule
+0.82 & 0.01123 & 0.01013 & 0.00690 \\
+0.94 & 0.01671 & 0.01432 & 0.00734 \\
+0.98 & 0.01927 & 0.01633 & 0.00813 \\
+\bottomrule
+\end{tabular}
+\caption{Mean cost over 60 matched held-out initial-state/disturbance conditions per seed, averaged over ten training seeds. Cost is state-squared plus residual regularization, not full actuator energy.}
+\label{tab:heldout}
+\end{table}
+
+The paired learned-minus-nominal mean cost differences were $-0.00433$ (95\% Student-$t$ interval $[-0.00471,-0.00396]$) at $a=0.82$, $-0.00937$ (interval $[-0.01021,-0.00853]$) at $a=0.94$, and $-0.01114$ (interval $[-0.01216,-0.01012]$) at $a=0.98$. The learned policy also had lower cost than the fixed residual on all three held-out coefficients; the paired learned-minus-fixed differences were $-0.00324$, $-0.00697$, and $-0.00820$, respectively, with all three 95\% seed-level intervals below zero. The held-out evaluation is archived at [CI run 52157084666](https://github.com/Hafiz-IIT/residual-rl-linear-priors/actions/runs/52157084666).
+
+This is a bounded transfer result for three fixed coefficients, four fixed initial states outside the training interval, and an in-envelope disturbance grid. It does not establish generalization to unseen disturbance magnitudes, arbitrary plant families, stability, physical systems or robotics. The cost includes a residual penalty and should not be interpreted as actuator energy.
 \section{Threats to validity}
-The plant is scalar and synthetic. The five-point evaluation grid lies within the uniform disturbance envelope used during training and is not an OOD test. The result does not measure generalization to unseen disturbance regimes. Results may depend on state discretization, reward design, training budget, action clipping, and the chosen parameter family. The seed-level Student-$t$ interval does not capture simulator uncertainty or external validity. A bounded residual does not prove closed-loop stability. No physical plant, robotic platform, or hardware-in-the-loop evaluation is included.
+The plant is scalar and synthetic. The primary five-point disturbance grid lies within the uniform training envelope. The supplementary evaluation tests three held-out plant coefficients and initial states outside the training interval, but disturbances remain in-envelope. The result does not measure generalization to unseen disturbance magnitudes or arbitrary plant families. Results may depend on state discretization, reward design, training budget, action clipping, and the chosen parameter family. The seed-level Student-$t$ interval does not capture simulator uncertainty or external validity. A bounded residual does not prove closed-loop stability. No physical plant, robotic platform, or hardware-in-the-loop evaluation is included.
 
 \section{Conclusion}
 The executed experiment supports lower cost for the tabular residual policy on this specific synthetic task and fixed evaluation grid. Independent reproduction, broader disturbance regimes, additional plant families, ablations, and physical validation remain outstanding. This is a bounded synthetic result, not evidence of general control superiority.

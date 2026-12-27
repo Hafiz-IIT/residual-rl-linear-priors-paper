@@ -126,6 +126,56 @@
       "disturbances remain inside training envelope",
       "cost is state-squared plus residual regularization, not full actuator energy",
       "no stability proof, physical system or robotics validation"
-    ]
+    ],
+    "common_external_cost": {
+      "definition": "sum(x_t^2 + 0.1*u_t^2) using actually applied nominal-plus-residual input",
+      "workflow_run": "https://github.com/Hafiz-IIT/residual-rl-linear-priors/actions/runs/52159671831",
+      "mean_cost_by_decay": {
+        "0.82": {
+          "nominal_only": 2.463104659034246,
+          "fixed_residual": 2.427366823970974,
+          "learned_tabular_residual": 2.2554751854583603
+        },
+        "0.94": {
+          "nominal_only": 2.8020177839023197,
+          "fixed_residual": 2.685905023448517,
+          "learned_tabular_residual": 2.2905439828521685
+        },
+        "0.98": {
+          "nominal_only": 2.9602276148339386,
+          "fixed_residual": 2.8106007088292264,
+          "learned_tabular_residual": 2.3388779736388985
+        }
+      },
+      "paired_learned_minus_nominal": {
+        "0.82": {
+          "mean": -0.20762947357588538,
+          "ci95_student_t": [
+            -0.23797600803253588,
+            -0.17728293911923487
+          ]
+        },
+        "0.94": {
+          "mean": -0.5114738010501514,
+          "ci95_student_t": [
+            -0.5612568367108655,
+            -0.46169076538943726
+          ]
+        },
+        "0.98": {
+          "mean": -0.6213496411950402,
+          "ci95_student_t": [
+            -0.6822826319864764,
+            -0.560416650403604
+          ]
+        }
+      },
+      "limitations": [
+        "post-hoc metric, not the learned policy training objective",
+        "companion LQR study uses different plant/condition grids",
+        "residual-RL total input can reach 1.25 while LQR caps total action at 1.0",
+        "not a direct head-to-head comparison; do not pool"
+      ]
+    }
   }
 }

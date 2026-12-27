@@ -11,3 +11,5 @@
 | The method generalizes to OOD disturbances or other plant families | Not established | No such experiment in this result |
 | The method is safe for real systems | Not established | No formal guarantee or hardware validation |
 | Peer-reviewed/published | No | Manuscript in preparation |
+| Learned residual reduces mean cost on three held-out plant-decay coefficients and initial states outside training support | Reproduced synthetic result | Three fixed coefficients, four fixed initial states, in-envelope disturbances only |
+| Learned residual generalizes to arbitrary plant families or unseen disturbance magnitudes | Not established | No broad parameter distribution or OOD-disturbance sweep |

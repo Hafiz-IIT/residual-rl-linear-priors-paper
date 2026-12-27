@@ -25,7 +25,7 @@ The primary question is whether a tabular residual policy can reduce finite-hori
 \item H3: improvement is regime-dependent and may disappear or reverse under sufficiently large model mismatch or disturbance.
 \end{itemize}
 
-These are hypotheses, not findings. The evaluation grid is fixed in advance in code; its values lie within the disturbance range sampled during training and are not an out-of-distribution test.
+The evaluation grid is fixed in advance in code; its values lie within the disturbance range sampled during training and are not an out-of-distribution test. H1 is supported on this declared grid by the ten-seed result below. H2 is not fully evaluated because the current abstracted result does not report a prespecified non-inferiority analysis for peak state, saturation and boundary hits. H3 remains untested because no shifted disturbance or additional plant-family experiment is included.
 
 \section{Implemented controller family}
 Let the scalar plant be

@@ -13,3 +13,4 @@
 | Peer-reviewed/published | No | Manuscript in preparation |
 | Learned residual reduces mean cost on three held-out plant-decay coefficients and initial states outside training support | Reproduced synthetic result | Three fixed coefficients, four fixed initial states, in-envelope disturbances only |
 | Learned residual generalizes to arbitrary plant families or unseen disturbance magnitudes | Not established | No broad parameter distribution or OOD-disturbance sweep |
+| Held-out residual evaluation reports the same external quadratic cost formula as the companion LQR study | Demonstrated in code and CI | Post-hoc metric; distinct plant/condition grids and different total-action limits; not a direct head-to-head comparison |

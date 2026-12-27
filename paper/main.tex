@@ -95,6 +95,31 @@ Held-out plant decay & Nominal-only cost & Fixed residual cost & Learned residua
 
 The paired learned-minus-nominal mean cost differences were $-0.00433$ (95\% Student-$t$ interval $[-0.00471,-0.00396]$) at $a=0.82$, $-0.00937$ (interval $[-0.01021,-0.00853]$) at $a=0.94$, and $-0.01114$ (interval $[-0.01216,-0.01012]$) at $a=0.98$. The learned policy also had lower cost than the fixed residual on all three held-out coefficients; the paired learned-minus-fixed differences were $-0.00324$, $-0.00697$, and $-0.00820$, respectively, with all three 95\% seed-level intervals below zero. The held-out evaluation is archived at [CI run 52157084666](https://github.com/Hafiz-IIT/residual-rl-linear-priors/actions/runs/52157084666).
 
+
+To connect this experiment with the companion scalar LQR/fixed-residual study, we also report a common external evaluation cost
+\[
+J_{\mathrm{common}}=\sum_{t=0}^{T-1}(x_t^2+0.1u_t^2),
+\]
+where $u_t$ is the actually applied nominal-plus-residual input. This is a post-hoc metric: the tabular policy was trained with a residual-regularized reward, not this common objective. The companion LQR study uses the same formula across its 576-condition grid, but the two studies use different plant and condition sets and must not be pooled or interpreted as a direct head-to-head comparison.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{crrr}
+\toprule
+Held-out plant decay & Nominal-only $J_{\mathrm{common}}$ & Fixed residual & Learned residual \\
+\midrule
+0.82 & 2.4631 & 2.4274 & 2.2555 \\
+0.94 & 2.8020 & 2.6859 & 2.2905 \\
+0.98 & 2.9602 & 2.8106 & 2.3389 \\
+\bottomrule
+\end{tabular}
+\caption{Common external cost $J_{\mathrm{common}}$ for the held-out residual-RL experiment. Values average over ten training seeds and matched conditions.}
+\label{tab:common-cost}
+\end{table}
+
+The paired learned-minus-nominal common-cost differences were $-0.2076$ (95\% Student-$t$ interval $[-0.2380,-0.1773]$) at $a=0.82$, $-0.5115$ (interval $[-0.5613,-0.4617]$) at $a=0.94$, and $-0.6213$ (interval $[-0.6823,-0.5604]$) at $a=0.98$. The residual-RL implementation can apply a total nominal-plus-residual input up to 1.25, while the LQR companion uses a total-action limit of 1.0; the common cost formula is shared, but actuator constraints are not identical.
+
 This is a bounded transfer result for three fixed coefficients, four fixed initial states outside the training interval, and an in-envelope disturbance grid. It does not establish generalization to unseen disturbance magnitudes, arbitrary plant families, stability, physical systems or robotics. The cost includes a residual penalty and should not be interpreted as actuator energy.
 \section{Threats to validity}
 The plant is scalar and synthetic. The primary five-point disturbance grid lies within the uniform training envelope. The supplementary evaluation tests three held-out plant coefficients and initial states outside the training interval, but disturbances remain in-envelope. The result does not measure generalization to unseen disturbance magnitudes or arbitrary plant families. Results may depend on state discretization, reward design, training budget, action clipping, and the chosen parameter family. The seed-level Student-$t$ interval does not capture simulator uncertainty or external validity. A bounded residual does not prove closed-loop stability. No physical plant, robotic platform, or hardware-in-the-loop evaluation is included.

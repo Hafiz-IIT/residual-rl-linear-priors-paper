@@ -29,3 +29,8 @@ Requires LaTeX with geometry, AMS math, booktabs and hyperref packages.
 Both studies use a synthetic scalar plant family. The held-out evaluation changes plant decay and initial-state support but keeps disturbances in the training envelope. It does not establish generalization to arbitrary plants or unseen disturbance magnitudes, stability, physical-system validity, robotics performance or a safety guarantee. The tabular Q-learning implementation is not deep RL.
 
 Companion code: https://github.com/Hafiz-IIT/residual-rl-linear-priors
+
+
+## Common external cost metric
+
+The held-out study also reports J_common = sum(x_t^2 + 0.1*u_t^2), the same post-hoc quadratic cost formula used in the companion LQR manuscript. At held-out plant decays 0.82/0.94/0.98, nominal/fixed/learned mean common costs were 2.4631/2.4274/2.2555, 2.8020/2.6859/2.2905, and 2.9602/2.8106/2.3389. This is a shared metric, not a direct head-to-head result: the plant/condition grids and total-action limits differ.

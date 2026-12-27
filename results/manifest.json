@@ -20,7 +20,8 @@
     "This is one synthetic scalar plant and one fixed training configuration.",
     "Evaluation disturbances lie within the training disturbance envelope; not OOD.",
     "The t interval quantifies training-seed variation only.",
-    "No robotic, physical-system, formal safety, or external-validity claim is made."
+    "No robotic, physical-system, formal safety, or external-validity claim is made.",
+    "A second held-out plant/initial-state evaluation compares nominal-only, fixed residual and learned tabular residual without retraining; archived in CI run 52157084666."
   ],
   "executed_experiment": {
     "id": "tabular_residual_ten_seed_v1",
@@ -46,5 +47,85 @@
     ],
     "learned_policy_win_rate": 1,
     "mean_relative_cost_change": -0.6489269457079578
+  },
+  "heldout_experiment": {
+    "id": "heldout_plant_coefficients_and_initial_states_v1",
+    "status": "completed",
+    "canonical_code_repository": "https://github.com/Hafiz-IIT/residual-rl-linear-priors",
+    "workflow_run": "https://github.com/Hafiz-IIT/residual-rl-linear-priors/actions/runs/52157084666",
+    "artifact_name": "residual-rl-evaluation-suite",
+    "training_plant_decay": 0.9,
+    "training_initial_state_support": [
+      -1,
+      1
+    ],
+    "heldout_plant_decays": [
+      0.82,
+      0.94,
+      0.98
+    ],
+    "heldout_initial_states": [
+      -1.4,
+      -1.2,
+      1.2,
+      1.4
+    ],
+    "heldout_disturbances": [
+      -0.12,
+      -0.06,
+      0,
+      0.06,
+      0.12
+    ],
+    "horizon": 60,
+    "seeds": 10,
+    "conditions_per_seed_per_plant": 20,
+    "mean_cost_by_decay": {
+      "0.82": {
+        "nominal_only": 0.011228474884285515,
+        "fixed_residual": 0.010133452906781982,
+        "learned_tabular_residual": 0.006895739471224434
+      },
+      "0.94": {
+        "nominal_only": 0.016711907187643534,
+        "fixed_residual": 0.014315582654816096,
+        "learned_tabular_residual": 0.0073435164244025864
+      },
+      "0.98": {
+        "nominal_only": 0.019271119825344456,
+        "fixed_residual": 0.016329746222200157,
+        "learned_tabular_residual": 0.00812751573665913
+      }
+    },
+    "paired_learned_minus_nominal_cost": {
+      "0.82": {
+        "mean": -0.004332735413061081,
+        "ci95_student_t": [
+          -0.004709834310291972,
+          -0.0039556365158301895
+        ]
+      },
+      "0.94": {
+        "mean": -0.009368390763240947,
+        "ci95_student_t": [
+          -0.010211651093459022,
+          -0.008525130433022872
+        ]
+      },
+      "0.98": {
+        "mean": -0.011143604088685324,
+        "ci95_student_t": [
+          -0.012162730427266247,
+          -0.010124477750104402
+        ]
+      }
+    },
+    "limitations": [
+      "synthetic scalar plant family only",
+      "held-out plant coefficients and initial states are a small fixed design",
+      "disturbances remain inside training envelope",
+      "cost is state-squared plus residual regularization, not full actuator energy",
+      "no stability proof, physical system or robotics validation"
+    ]
   }
 }

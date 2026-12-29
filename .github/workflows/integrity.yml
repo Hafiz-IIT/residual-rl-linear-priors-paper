@@ -16,5 +16,11 @@ jobs:
           test -s "paper/claims.md"
           test -s "paper/limitations.md"
           test -s "paper/reproducibility.md"
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended
+      - name: Compile manuscript
+        run: make pdf
       - name: Check repository whitespace errors
         run: git diff --check

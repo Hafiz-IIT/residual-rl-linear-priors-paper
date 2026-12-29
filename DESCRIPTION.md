@@ -1,1 +1,1 @@
-Manuscript and experiment-protocol scaffold for bounded nonlinear residual control around a linear baseline.
+Executed synthetic scalar-control study and research manuscript comparing nominal linear feedback with fixed and tabular Q-learning residual controllers. Includes paired multi-seed results, held-out plant/initial-state evaluation, reproducibility protocol and explicit external-validity limits.
